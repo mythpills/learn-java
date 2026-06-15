@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: java-toy-service
+
+  datasource:
+    url: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+    username: SYSTEM
+    password: password
+    driver-class-name: oracle.jdbc.OracleDriver
+  batch:
+    jdbc:
+      initialize-schema: always
+
+  # THE LIFECYCLE SYNC LAYER: Forces Hibernate to wait for Flyway
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      javax.persistence.validation.mode: none
+
+  # FLYWAY CONFIGURATION
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
